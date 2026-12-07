@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dokumentasi Proyek IoT — Smart Access Gate</title>
+  <style>
+    :root {
+      --red-dark: #450a0a;
+      --red-main: #991b1b;
+      --red-bright: #ef4444;
+      --center-black: #070709;
+      --surface: #111015;
+      --border: rgba(168, 85, 247, 0.24);
+      --border-red: rgba(239, 68, 68, 0.35);
+      --text: #f8fafc;
+      --muted: #a1a1aa;
+      --purple-soft: #c084fc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 42%, var(--center-black) 0%, var(--center-black) 38%, rgba(127, 29, 29, 0.65) 72%, var(--red-dark) 100%),
+        linear-gradient(135deg, var(--red-main) 0%, var(--center-black) 50%, var(--red-dark) 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+    .container { max-width: 880px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 2.25rem 1.5rem;
+      background: linear-gradient(180deg, rgba(153, 27, 27, 0.28) 0%, var(--center-black) 55%, rgba(88, 28, 135, 0.14) 100%);
+      border: 1px solid var(--border-red);
+      box-shadow: 0 0 0 1px var(--border), 0 18px 45px rgba(0, 0, 0, 0.65);
+      border-radius: 16px;
+      margin-bottom: 2rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+    h1 { font-size: 1.65rem; margin-bottom: 0.7rem; }
+    .subtitle { color: var(--muted); max-width: 660px; margin: 0 auto 1.2rem; font-size: 0.95rem; }
+    .members {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      color: #e4e4e7;
+    }
+    .members span {
+      background: var(--center-black);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 8px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.9rem;
+      color: #fecaca;
+      border-left: 3px solid var(--red-bright);
+      padding-left: 0.65rem;
+    }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+    .link-card {
+      display: block;
+      text-decoration: none;
+      background: linear-gradient(160deg, rgba(127, 29, 29, 0.25) 0%, var(--center-black) 65%, rgba(126, 34, 206, 0.12) 100%);
+      border: 1px solid var(--border-red);
+      padding: 1.1rem 1.2rem;
+      border-radius: 12px;
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--purple-soft);
+      box-shadow: 0 8px 24px rgba(126, 34, 206, 0.2);
+    }
+    .link-title { font-weight: 600; color: #f87171; margin-bottom: 0.25rem; }
+    .link-desc { font-size: 0.84rem; color: var(--muted); }
+    .gallery-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .featured-card {
+      background: linear-gradient(180deg, rgba(153, 27, 27, 0.2) 0%, var(--center-black) 50%, rgba(107, 33, 168, 0.12) 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+    .featured-card img {
+      width: 100%;
+      max-height: 540px;
+      object-fit: contain;
+      display: block;
+      background: var(--center-black);
+    }
+    .photo-caption {
+      padding: 1rem 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: rgba(7, 7, 9, 0.85);
+    }
+    .photo-caption strong { display: block; color: #fca5a5; margin-bottom: 0.2rem; }
+    footer {
+      text-align: center;
+      margin-top: 2.75rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">PROYEK AKHIR INTERNET OF THINGS (IoT)</div>
+      <h1>Sistem Kontrol Akses Palang Pintu Otomatis Berbasis QR Code Sekali Pakai & Computer Vision</h1>
+      <p class="subtitle">
+        Integrasi NodeMCU ESP8266, Motor Servo SG90, Active Buzzer, Python OpenCV/Pyzbar, dan Flask + SQLite untuk tiket masuk dinamis anti-duplikasi.
+      </p>
+      <div class="members">
+        <span>Muhammad Rafiantama (05202540089)</span>
+        <span>Afdal Albani Aserih (05202540084)</span>
+        <span>Ridwan Abdul Rozaq (05202540075)</span>
+      </div>
+    </header>
+
+    <!-- Ganti tanda # dengan link asli kamu nanti -->
+    <h2>Link Proyek & Dokumentasi</h2>
+    <div class="links-grid">
+      <a class="link-card" href="port-akses.html" target="_blank" rel="noopener">
+        <div class="link-title">Source Code (GitHub / Drive) &rarr;</div>
+        <div class="link-desc">Kode Arduino (.ino), Scanner OpenCV (main.py), & Web Flask (web_qr.py)</div>
+      </a>
+      <a class="link-card" href="#" target="_blank" rel="noopener">
+        <div class="link-title">Video Demonstrasi Alat &rarr;</div>
+        <div class="link-desc">Rekaman pengujian scan QR valid, palang terbuka, & alarm token hangus</div>
+      </a>
+      <a class="link-card" href="#" target="_blank" rel="noopener">
+        <div class="link-title">Laporan & Slide Presentasi &rarr;</div>
+        <div class="link-desc">Dokumen lengkap spesifikasi hardware, flowchart, dan hasil pengujian</div>
+      </a>
+    </div>
+
+    <h2>Dokumentasi Alat & Sistem</h2>
+    <div class="gallery-list">
+      <div class="featured-card">
+        <img src="gabungan.jpg" alt="Rangkaian Lengkap NodeMCU ESP8266, Servo SG90, dan Active Buzzer" />
+        <div class="photo-caption">
+          <strong>Rangkaian Lengkap Sistem</strong>
+          Integrasi NodeMCU ESP8266 + Base Shield dengan Motor Servo SG90 dan Modul Active Buzzer.
+        </div>
+      </div>
+
+      <div class="featured-card">
+        <img src="esp8266.jpg" alt="Mikrokontroler NodeMCU ESP8266 dan Base Shield" />
+        <div class="photo-caption">
+          <strong>NodeMCU ESP8266 + Base Shield</strong>
+          Mikrokontroler utama penerima perintah serial dari Python serta penyalur daya dan pin I/O aktuator.
+        </div>
+      </div>
+
+      <div class="featured-card">
+        <img src="servo.jpg" alt="Motor Servo Micro SG90" />
+        <div class="photo-caption">
+          <strong>Motor Servo Micro SG90 (Pin D4)</strong>
+          Aktuator penggerak palang pintu (90° terbuka saat akses valid, kembali ke 0° setelah 4 detik).
+        </div>
+      </div>
+
+      <div class="featured-card">
+        <img src="buzzer.jpg" alt="Modul Active Buzzer MH-FMD" />
+        <div class="photo-caption">
+          <strong>Modul Active Buzzer (Pin D5)</strong>
+          Indikator suara peringatan saat QR Code tidak valid, format salah, atau token sudah terpakai.
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Dokumentasi Proyek IoT &bull; 2026
+    </footer>
+  </div>
+</body>
+</html>
